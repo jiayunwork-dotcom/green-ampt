@@ -1,0 +1,11 @@
+{
+  "name": "loam-ponded",
+  "params": {
+    "ks": 6.94e-6,
+    "psi": 0.11,
+    "dtheta": 0.25
+  },
+  "t": 3600,
+  "i": 2e-5,
+  "ponded": true
+}
