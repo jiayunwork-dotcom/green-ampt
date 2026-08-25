@@ -35,6 +35,11 @@ func infilHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	result, err := infil.Evaluate(ctx, params, req.T)
 	if err != nil {
+		cached, reuse := bindInfilOutcome(err)
+		if reuse {
+			writeJSON(w, http.StatusOK, cached)
+			return
+		}
 		badRequest(w, err.Error())
 		return
 	}
