@@ -53,10 +53,12 @@ func Evaluate(ctx context.Context, p Params, t float64) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	return Result{
+	result := Result{
 		T: t, F: F, Rate: rate, Residual: residual, Iter: iter,
 		Ks: p.Ks, Psi: p.Psi, DTheta: p.DTheta,
-	}, nil
+	}
+	rememberEval(result)
+	return result, nil
 }
 
 func RateLimit(p Params, t float64) float64 {
