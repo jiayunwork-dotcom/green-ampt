@@ -48,7 +48,8 @@ func Solve(ctx context.Context, p Params, t float64) (float64, float64, int, err
 		}
 		if math.Abs(next-F) <= DefaultTolerance*math.Max(1, math.Abs(F)) &&
 			math.Abs(Residual(p, t, next)) <= DefaultTolerance*math.Max(1, math.Abs(p.Ks*t)) {
-			return next, Residual(p, t, next), iter + 1, nil
+			held := HoldCumF(next)
+			return held, Residual(p, t, held), iter + 1, nil
 		}
 		F = next
 	}
