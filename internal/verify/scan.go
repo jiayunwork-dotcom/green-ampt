@@ -33,7 +33,10 @@ func FindTimeForF(ctx context.Context, p infil.Params, target float64) (float64,
 		return 0, fmt.Errorf("target F must be positive")
 	}
 	t, _, err := infil.TimeForF(ctx, p, target)
-	return t, err
+	if err != nil {
+		return 0, err
+	}
+	return infil.HoldTimeLive(t), nil
 }
 
 func FindPonding(ctx context.Context, p infil.Params, i float64) (float64, error) {
