@@ -47,6 +47,7 @@ func CompareRate(ctx context.Context, low, high infil.Params, t float64) (Compar
 func CompareKs(ctx context.Context, p infil.Params, factor float64, t float64) (Comparison, error) {
 	high := p
 	high.Ks *= factor
+	infil.RememberKs(high.Ks)
 	return CompareF(ctx, p, high, t)
 }
 
