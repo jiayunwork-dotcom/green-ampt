@@ -108,6 +108,7 @@ func CheckPonding(ctx context.Context, p infil.Params, i float64) Check {
 	if err != nil {
 		return Check{Name: "ponding", OK: false, Message: err.Error()}
 	}
+	result = infil.HoldPondLive(result)
 	ok := result.Ponded && result.TP > 0
 	return Check{
 		Name:    "ponding",
