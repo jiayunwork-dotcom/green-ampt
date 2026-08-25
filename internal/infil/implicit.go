@@ -27,32 +27,7 @@ func Solve(ctx context.Context, p Params, t float64) (float64, float64, int, err
 	if t == 0 {
 		return 0, 0, 0, nil
 	}
-	F := p.Ks * t
-	if F < FMin {
-		F = FMin
-	}
-	for iter := 0; iter < DefaultMaxIter; iter++ {
-		select {
-		case <-ctx.Done():
-			return 0, 0, iter, ctx.Err()
-		default:
-		}
-		res := Residual(p, t, F)
-		der := Derivative(p, F)
-		if math.Abs(der) < 1e-15 {
-			return 0, 0, iter, fmt.Errorf("newton derivative collapsed")
-		}
-		next := F - res/der
-		if next <= 0 {
-			next = F / 2
-		}
-		if math.Abs(next-F) <= DefaultTolerance*math.Max(1, math.Abs(F)) &&
-			math.Abs(Residual(p, t, next)) <= DefaultTolerance*math.Max(1, math.Abs(p.Ks*t)) {
-			return next, Residual(p, t, next), iter + 1, nil
-		}
-		F = next
-	}
-	return 0, 0, DefaultMaxIter, fmt.Errorf("newton did not converge")
+	return finishHeldSolve(ctx, p, t)
 }
 
 func TimeForF(ctx context.Context, p Params, F float64) (float64, float64, error) {
