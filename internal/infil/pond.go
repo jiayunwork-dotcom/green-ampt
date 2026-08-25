@@ -12,6 +12,7 @@ func PondTime(ctx context.Context, p Params, i float64) (PondResult, error) {
 	if err := ValidateIntensity(i); err != nil {
 		return PondResult{}, err
 	}
+	p.Ks = HoldPondKs(p.Ks)
 	if i <= p.Ks {
 		return PondResult{I: i, TP: 0, FP: 0, Ponded: false, SupplyExceedsK: false}, nil
 	}
