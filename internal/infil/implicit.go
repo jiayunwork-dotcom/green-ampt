@@ -27,6 +27,7 @@ func Solve(ctx context.Context, p Params, t float64) (float64, float64, int, err
 	if t == 0 {
 		return 0, 0, 0, nil
 	}
+	p.Psi = HoldPsiLive(p.Psi)
 	F := p.Ks * t
 	if F < FMin {
 		F = FMin
