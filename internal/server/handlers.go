@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"green-ampt/internal/infil"
+	"green-ampt/internal/soil"
 )
 
 type infilRequest struct {
@@ -50,7 +51,7 @@ func pondTimeHandler(w http.ResponseWriter, r *http.Request) {
 	if !readJSON(w, r, &req) {
 		return
 	}
-	params := infil.Params{Ks: req.Ks, Psi: req.Psi, DTheta: req.DTheta}
+	params := infil.Params{Ks: soil.HoldKsLive(req.Ks), Psi: req.Psi, DTheta: req.DTheta}
 	result, err := infil.PondedEvaluate(r.Context(), params, req.I, req.Ponded)
 	if err != nil {
 		badRequest(w, err.Error())
